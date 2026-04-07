@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>InnerMap</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:,">
+</head>
+
+
+<body>
+
+<div class="topbar">
+  <div class="title">InnerMap</div>
+</div>
+
+
+<div class="app-layout">
+
+  <!-- MAP -->
+
+  <div id="map-wrapper">
+
+    <div style="
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  background: rgba(8,8,16,0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #1a1a28;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+">
+  <span style="display:flex;align-items:center;gap:6px;">
+    <span style="width:10px;height:10px;border-radius:3px;background:rgba(60,220,120,0.3);border:1px solid rgba(60,220,120,0.5);"></span>
+    Free
+  </span>
+  <span style="display:flex;align-items:center;gap:6px;">
+    <span style="width:10px;height:10px;border-radius:3px;background:rgba(255,180,40,0.3);border:1px solid rgba(255,180,40,0.5);"></span>
+    Busy
+  </span>
+  <span style="display:flex;align-items:center;gap:6px;">
+    <span style="width:10px;height:10px;border-radius:3px;background:rgba(255,70,70,0.3);border:1px solid rgba(255,70,70,0.5);"></span>
+    Congested
+  </span>
+  <span style="display:flex;align-items:center;gap:6px;">
+    <span style="width:10px;height:10px;border-radius:3px;background:rgba(60,220,120,0.08);border:1.5px solid rgba(60,220,120,0.6);"></span>
+    Recommended
+  </span>
+  <span style="margin-left:auto;opacity:0.4;">Updates every 30s</span>
+</div>
+
+    <div id="map"></div>
+
+  </div>
+
+
+  <!-- OWNER DASHBOARD -->
+
+  <div id="owner-dashboard">
+
+    <div class="dashboard-block">
+      <h3>Gym Health</h3>
+      <div id="gym-health"></div>
+    </div>
+
+    <div class="dashboard-block">
+      <h3>Zone Alerts</h3>
+      <div id="zone-alerts"></div>
+    </div>
+
+    <div class="dashboard-block">
+      <h3>Zone Insights</h3>
+      <div id="zone-insights"></div>
+    </div>
+
+    <div class="dashboard-block">
+      <h3>Recommendations</h3>
+      <div id="owner-recommendations"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="map.js"></script>
+
+</body>
+</html>

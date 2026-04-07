@@ -1,0 +1,1292 @@
+{
+  "floor": "Basement - Floor 1",
+  "layout": "Vertical Extended",
+
+  "zones": [
+    {
+      "id": "glute_hip_zone",
+      "name": "Glute & Hip Zone",
+      "type": "machines",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 20
+    },
+
+    {
+      "id": "staircase_upper",
+      "name": "Staircase",
+      "type": "stairs",
+      "x": 0,
+      "y": 2,
+      "width": 10,
+      "height": 18
+    },
+
+    {
+      "id": "female_locker",
+      "gender": "female",
+      "name": "Female Locker Room",
+      "type": "locker",
+      "x": 0,
+      "y": 21,
+      "width": 10,
+      "height": 5
+    },
+
+    {
+      "id": "male_locker",
+      "gender":"male",
+      "name": "Male Locker Room",
+      "type": "locker",
+      "x": 90,
+      "y": 21,
+      "width": 10,
+      "height": 5
+    },
+    {
+      "id": "trainers_office",
+      "name": "Trainers Office",
+      "type": "advice",
+      "x": 0,
+      "y": 26.5,
+      "width": 20,
+      "height": 10
+    },
+    {
+      "id": "upper_body_1",
+      "name": "Upper Body Machines",
+      "type": "machines",
+      "x": 55,
+      "y": 26.5,
+      "width": 24,
+      "height": 10
+    },
+    {
+      "id": "staircase_trainig",
+      "name": "Staircase Training",
+      "type": "stairs",
+      "x": 80,
+      "y": 26.5,
+      "width": 20,
+      "height": 10
+    },
+    {
+      "id": "hit_stretch",
+      "name": "HIT / Stretch Zone",
+      "type": "recovery",
+      "x": 0,
+      "y": 37,
+      "width": 36,
+      "height": 25
+    },
+    {
+      "id": "upper_body_2",
+      "name": "Upper Body Machines",
+      "type": "machines",
+      "x": 55,
+      "y": 37,
+      "width": 45,
+      "height": 63
+    },
+    {
+      "id":"staircase_lower",
+      "name": "Staircase",
+      "type":"stairs",
+      "x":40,
+      "y":55,
+      "width":10,
+      "height": 5
+    },
+    {
+      "id": "leg_arm",
+      "name": "Leg & Arm zone",
+      "type": "machines",
+      "x": 0,
+      "y": 62,
+      "width": 36,
+      "height": 12
+    },
+    {
+      "id": "tennis_court1",
+      "name": "Tennis Court Room",
+      "type": "cardio",
+      "x": 0,
+      "y": 74.5,
+      "width": 36,
+      "height": 20
+    },
+    {
+      "id": "tennis_court2",
+      "name": "Tennis Court Room",
+      "type": "cardio",
+      "x": 0,
+      "y": 94.5,
+      "width": 36,
+      "height": 21
+    },
+    {
+      "id": "arm_zone",
+      "name": "Arm Zone",
+      "type": "machines",
+      "x": 55,
+      "y": 100.5,
+      "width": 45,
+      "height": 15
+    },
+    {
+      "id": "weight_stack1",
+      "name": "Weight Stack",
+      "type": "weight",
+      "x": 90,
+      "y": 65,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "mini_barbells",
+      "name": "Mini Barbells",
+      "type": "weight",
+      "x": 60,
+      "y": 40,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "weight_stack_wipes",
+      "name": "Weight Stack & Wipes",
+      "type": "weight",
+      "x": 80,
+      "y": 85,
+      "width": 6,
+      "height": 4
+    }
+  ],
+
+  "machines": [
+    {
+    "id":"power_rack1",
+    "type": "machine",
+    "name":"Power Rack",
+    "muscleGroup": {
+    "primary": ["quads", "glutes"],
+    "secondary": ["hamstrings", "core"],
+    "optional": [],
+    "category": "glutes"
+    },
+    "zone": "glute_hip_zone",
+    "x": 16,
+    "y": 2,
+    "width": 12,
+    "height": 4
+    },
+    {
+    "id":"power_rack2",
+    "type": "machine",
+    "name":"Power Rack",
+    "muscleGroup": {
+    "primary": ["quads", "glutes"],
+    "secondary": ["hamstrings", "core"],
+    "optional": [],
+    "category": "legs"
+    },
+    "zone": "glute_hip_zone",
+    "x": 35,
+    "y": 2,
+    "width": 12,
+    "height": 4
+    },
+    {
+    "id":"power_rack3",
+    "type": "machine",
+    "name":"Power Rack",
+    "muscleGroup": {
+    "primary": ["quads", "glutes"],
+    "secondary": ["hamstrings", "core"],
+    "optional": [],
+    "category": "glutes"
+    },
+    "zone": "glute_hip_zone",
+    "x": 55,
+    "y": 2,
+    "width": 12,
+    "height": 4
+    },
+    {
+    "id":"power_rack4",
+    "type": "machine",
+    "name":"Power Rack",
+    "muscleGroup": {
+    "primary": ["quads", "glutes"],
+    "secondary": ["hamstrings", "core"],
+    "optional": [],
+    "category": "legs"
+    },
+    "zone": "glute_hip_zone",
+    "x": 75,
+    "y": 2,
+    "width": 12,
+    "height": 4
+    },
+    {
+    "id": "hip_adductor",
+    "type": "machine",
+    "name": "Hip Adductor",
+    "muscleGroup":{
+    "primary": ["adductors"],
+    "secondary": [],
+    "optional": [],
+    "category": "glutes"
+    }, 
+      "zone": "glute_hip_zone",
+      "x": 20,
+      "y": 8,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "hip_abductor",
+      "type": "machine",
+      "name": "Hip Abductor",
+      "muscleGroup": {
+      "primary": ["glutes_medius"],
+      "secondary": [],
+      "optional": [],
+      "category": "glutes"},
+      "zone": "glute_hip_zone",
+      "x": 35,
+      "y": 8,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "glute_extension",
+      "type": "machine",
+      "name": "Glute Extension",
+      "muscleGroup":{"primary": ["glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": [],
+      "category": "glutes"
+      },
+      "zone": "glute_hip_zone",
+      "x": 50,
+      "y": 8,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "prone_leg",
+      "type": "machine",
+      "name": "Prone Leg",
+      "muscleGroup":{"primary": ["hamstrings"],
+      "secondary": ["calves"],
+      "optional": [],
+      "category": "legs"},
+      "zone": "glute_hip_zone",
+      "x": 65,
+      "y": 8,
+      "width": 12,
+      "height": 4
+    },
+    {
+      "id": "vertical_knee_raise",
+      "type": "machine",
+      "name": "Vertical Knee Raise",
+      "muscleGroup": {
+      "primary": ["rectus_abdominis"],
+      "secondary": ["core", "hip_flexors"],
+      "optional": [],
+      "category": "core"
+      },
+      "zone": "glute_hip_zone",
+      "x": 80,
+      "y": 8,
+      "width": 12,
+      "height": 4
+    },
+    { 
+     "id":"belt_squad",
+     "type": "machine",
+     "name": "Belt Squad",
+     "muscleGroup":{"primary": ["quads"],
+     "secondary": ["hamstrings", "glutes"],
+     "optional": ["back", "core", "adductors"],
+     "category": "glutes"
+    },
+     "zone": "glute_hip_zone",
+     "x": 16,
+     "y": 15,
+     "width": 12,
+     "height": 4
+    },
+    { 
+     "id":"glute_coaster",
+     "type": "machine",
+     "name": "Glute Coaster",
+     "muscleGroup":{"primary": ["glutes"],
+     "secondary": ["hamstrings", "core"],
+     "optional": [],
+     "category": "glutes"
+      },
+     "zone": "glute_hip_zone",
+     "x": 30,
+     "y": 15,
+     "width": 12,
+     "height": 4
+    },
+    { 
+     "id":"total_glute",
+     "type": "machine",
+     "name": "Total Glute",
+     "muscleGroup": {"primary": ["glutes"],
+     "secondary": ["hamstrings", "core"],
+     "optional": [],
+     "category": "glutes"
+      },
+     "zone": "glute_hip_zone",
+     "x": 45,
+     "y": 15,
+     "width": 12,
+     "height": 4
+    },
+    { 
+     "id":"hip_thrust",
+     "type": "machine",
+     "name": "Hip Thrust",
+     "muscleGroup":{"primary": ["glutes"],
+     "secondary": ["hamstrings", "core"],
+     "optional": [],
+     "category": "glutes"
+    },
+     "zone": "glute_hip_zone",
+     "x": 60,
+     "y": 15,
+     "width": 12,
+     "height": 4
+    },
+    { 
+     "id":"rotary_torso",
+     "type": "machine",
+     "name": "Rotary Torso",
+     "muscleGroup":{
+     "primary": ["obliques"],
+     "secondary": ["core"],
+     "optional": [],
+     "category": "core"
+    },
+     "zone": "glute_hip_zone",
+     "x": 80,
+     "y": 15,
+     "width": 12,
+     "height": 4
+    },
+    {
+      "id": "deltoid_fly",
+      "type": "machine",
+      "name": "Deltoid Fly",
+      "muscleGroup": {
+      "primary":["delts"],
+      "secondary": ["rear_delts"],
+      "optional": [],
+      "category": "shoulders"
+      },
+      "zone": "leg_arm",
+      "x": 23,
+      "y": 64,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "chest_press",
+      "type": "machine",
+      "name": "Chest Press",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+     },
+      "zone": "leg_arm",
+      "x": 30,
+      "y": 64,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "shoulder_press_leg_arm",
+      "type": "machine",
+      "name": "Shoulder Press",
+      "muscleGroup": {
+      "primary": ["front_delts"],
+      "secondary": ["triceps"],
+      "optional": ["side_delts"],
+      "category": "shoulders"
+     },
+      "zone": "leg_arm",
+      "x": 16,
+      "y": 64,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "triceps_extension",
+      "type": "machine",
+      "name": "Triceps Extension",
+      "muscleGroup":{
+      "primary":  ["triceps"],
+      "secondary": [],
+      "optional": [],
+      "category": "back"
+     },
+      "zone": "leg_arm",
+      "x": 9,
+      "y": 64,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "seated_leg_press",
+      "type": "machine",
+      "name": "Seated Leg Press",
+      "muscleGroup": {
+      "primary":  ["quads"],
+      "secondary": ["glutes"],
+      "optional": [],
+      "category": "legs"
+},
+      "zone": "leg_arm",
+      "x": 30,
+      "y": 69,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "free_dumbell_zone_lower",
+      "name": "Dumbell Zone",
+      "muscleGroup":  {
+      "primary":  [],
+      "secondary": [],
+      "optional": [],
+      "category":"free_weights"
+},
+      "zone": "leg_arm",
+      "x": 0,
+      "y": 63.5,
+      "width": 8,
+      "height": 10
+    },
+    {
+      "id": "monkey_bars",
+      "name": "Monkey Bars Zone",
+      "muscleGroup": {
+      "primary":  [],
+      "secondary": [],
+      "optional": [],
+      "category":"free_weights"
+     },
+      "zone": "hit_stretch",
+      "x": 0,
+      "y": 42,
+      "width": 8,
+      "height": 19.5
+    },
+    {
+      "id": "leg_extension",
+      "type": "machine",
+      "name": "Leg Extension",
+      "muscleGroup": {
+      "primary": ["quads"],
+      "secondary": [],
+      "optional": [],
+      "category": "legs"
+    },
+      "zone": "leg_arm",
+      "x": 23,
+      "y": 69,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "seated_leg_curl",
+      "type": "machine",
+      "name": "Seated Leg Curl",
+      "muscleGroup": {
+      "primary": ["hamstrings"],
+      "secondary": [],
+      "optional": [],
+      "category": "legs"
+},
+      "zone": "leg_arm",
+      "x": 16,
+      "y": 69,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "biceps_curl",
+      "type": "machine",
+      "name": "Biceps Curl",
+      "muscleGroup": {
+      "primary": ["biceps"],
+      "secondary": [],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "leg_arm",
+      "x": 9,
+      "y": 69,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "cable_machine",
+      "type": "machine",
+      "name": "Cable Machine",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["triceps", "biceps"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 60,
+      "y": 28,
+      "width": 12,
+      "height": 8
+    },
+    {
+      "id": "the_t",
+      "type": "machine",
+      "name": "The T",
+      "muscleGroup": {
+      "primary": ["lower_back"],
+      "secondary": [],
+      "optional": [],
+      "category": "back"
+},
+      "zone": "upper_body",
+      "x": 60,
+      "y": 45,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "biceps_curl2",
+      "type": "machine",
+      "name": "Biceps Curl",
+      "muscleGroup": {
+      "primary": ["biceps"],
+      "secondary": [],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 60,
+      "y": 50,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "plate_leaded_kneeling_curl",
+      "type": "machine",
+      "name": "Plate Leaded Kneeling Curl",
+      "muscleGroup": {"primary": ["hamstrings"],
+      "secondary": ["glutes"],
+      "optional": [],
+      "category": "legs"
+    },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 55,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "rotary_calf",
+      "type": "machine",
+      "name": "Rotary Calf",
+      "muscleGroup": {
+      "primary": ["calves"],
+      "secondary": [],
+      "optional": [],
+      "category": "legs"
+    },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 60,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "dip_chip_assist",
+      "type": "machine",
+      "name": "Dip Chip Assist",
+      "muscleGroup": {
+      "primary": ["lats"],
+      "secondary": ["biceps","upper_back"],
+      "optional": [],
+      "category": "shoulders"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 65,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "hammer_strengh_seated_dip",
+      "type": "machine",
+      "name": "Seated Dip",
+      "muscleGroup":{
+      "primary": ["lats"],
+      "secondary": ["biceps","upper_back"],
+      "optional": [],
+      "category": "shoulders"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 70,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "plate_loaded_lat_raise",
+      "type": "machine",
+      "name": "Plate Loaded Lat Raise",
+      "muscleGroup": {
+      "primary": ["side_delts"],
+      "secondary": ["traps"],
+      "optional": [],
+      "category": "shoulders"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 75,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "seated_row",
+      "type": "machine",
+      "name": "Seated Row",
+      "muscleGroup": {
+      "primary": ["middle_back"],
+      "secondary": ["biceps", "rear_delts"],
+      "optional": ["lats"],
+      "category": "back"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 80,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "iso_lateral_high_row_1",
+      "type": "machine",
+      "name": "Lateral High Row",
+      "muscleGroup": {
+      "primary": ["traps"],
+      "secondary": ["delts", "biceps", "lower_back", "upper_back"],
+      "optional": [],
+      "category": "back"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 85,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "iso_lateral_high_row_2",
+      "type": "machine",
+      "name": "Lateral High Row",
+      "muscleGroup": {
+      "primary": ["traps"],
+      "secondary": [ "delts", "biceps", "lower_back", "upper_back"],
+      "optional": [],
+      "category": "back"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 90,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "plate_loaded_chest_press",
+      "type": "machine",
+      "name": "Chest Press",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 95,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "sealed_standing_shrug",
+      "type": "machine",
+      "name": "Sealed Standing Shrug",
+      "muscleGroup": {
+      "primary": ["upper_trapezius"],
+      "secondary": [],
+      "optional": [],
+      "category": "back"
+     },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 101,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "free_dumbell_zone_upper",
+      "name": "Bench and Free Dumbell Zone",
+      "muscleGroup": {
+      "primary": ["upper_trapezius"],
+      "secondary": [],
+      "optional": [],
+      "category": "free_weights"
+     },
+      "zone": "upper_body",
+      "x": 70,
+      "y": 40,
+      "width": 30,
+      "height": 8
+    },
+    {
+      "id": "hyperextensions",
+      "type": "machine",
+      "name": "Hyperextensions",
+      "muscleGroup": {
+      "primary": ["lower_back"],
+      "secondary": ["glutes","hamstrings"],
+      "optional": [],
+      "category": "back"
+     },
+      "zone": "upper_body",
+      "x": 70,
+      "y": 45,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "pec_fly",
+      "type": "machine",
+      "name": "Pec Fly",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["front_delts"],
+      "optional": [],
+      "category": "chest"
+     },
+      "zone": "upper_body",
+      "x": 70,
+      "y": 50,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "lateral_raise",
+      "type": "machine",
+      "name": "Lateral Raise",
+      "muscleGroup": {
+      "primary": ["side_delts"],
+      "secondary": [],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 55,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "shoulder_press_upper_body",
+      "type": "machine",
+      "name": "Shoulder Press",
+      "muscleGroup":{
+      "primary":  ["front_delts"],
+      "secondary": ["triceps"],
+      "optional": ["side_delts"],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 60,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press6",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 65,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press1",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 90,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press2",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 95,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press5",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 70,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press4",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 75,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "bench_press3",
+      "type": "machine",
+      "name": "Bench Press",
+      "muscleGroup": {
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 80,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "incline_bench_press3",
+      "type": "machine",
+      "name": "Incline Bench Press",
+      "muscleGroup": {
+      "primary": ["upper_chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 85,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "incline_bench_press2",
+      "type": "machine",
+      "name": "Incline Bench Press",
+      "muscleGroup": {
+      "primary": ["upper_chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 70,
+      "y": 101,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "freedom_trainer1",
+      "type": "machine",
+      "name": "Freedom Trainer",
+      "muscleGroup": {
+      "primary": ["lats","middle_back"],
+      "secondary": ["traps"],
+      "optional": ["lats"],
+      "category": "back"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 45,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "freedom_trainer2",
+      "type": "machine",
+      "name": "Freedom Trainer",
+      "muscleGroup": {
+      "primary": ["lats","middle_back"],
+      "secondary": ["traps"],
+      "optional": ["lats"],
+      "category": "back"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 50,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "standing_calf_raise_machine",
+      "type": "machine",
+      "name": "Standing Calf Raise Machine",
+      "muscleGroup": {
+      "primary": ["calves"],
+      "secondary": [],
+      "optional": [],
+      "category": "legs"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 55,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "hack_squad2",
+      "type": "machine",
+      "name": "Hack Squad",
+      "muscleGroup": {
+      "primary": ["quads","glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "glutes"
+
+     },
+      "zone": "upper_body",
+      "x": 80,
+      "y": 60,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "linear_leg_press",
+      "type": "machine",
+      "name": "Linear Leg Press",
+      "muscleGroup":  {
+      "primary":["quads"],
+      "secondary": ["glutes", "hamstrings"],
+      "optional": ["calves"],
+      "category": "legs"
+     },
+      "zone": "upper_body",
+      "x": 80,
+      "y": 65,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "power_squad",
+      "type": "machine",
+      "name": "Power Squad",
+      "muscleGroup":{
+      "primary": ["quads", "glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "glutes"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 70,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "hack_squad1",
+      "type": "machine",
+      "name": "Hack Squad",
+      "muscleGroup": { 
+      "primary": ["quads", "glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "legs"   
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 75,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "leg_press",
+      "type": "machine",
+      "name": "Leg Press",
+      "muscleGroup":{
+      "primary":  ["quads"],
+      "secondary": ["glutes", "hamstrings"],
+      "optional": ["calves"],
+      "category": "legs"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 80,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "preacher_curl_machine",
+      "type": "machine",
+      "name": "Preacher Curl Machine",
+      "muscleGroup": {
+      "primary": ["biceps"],
+      "secondary": ["front_delts"],
+      "optional": [],
+      "category": "shoulders"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 90,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "chest_press1",
+      "type": "machine",
+      "name": "Chest Press",
+      "muscleGroup":{
+      "primary":  ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 95,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "chest_press2",
+      "type": "machine",
+      "name": "Chest Press",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": [ "triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+},
+      "zone": "upper_body",
+      "x": 80,
+      "y": 101,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "hip_thrust1",
+      "type": "machine",
+      "name": "Hip thrust",
+      "muscleGroup":  {"primary": ["glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": [],
+      "category": "glutes"
+  },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 50,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "hip_thrust2",
+      "type": "machine",
+      "name": "Hip thrust",
+      "muscleGroup": {"primary": ["glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": [],
+      "category": "glutes"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 55,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "squat_rack1",
+      "type": "machine",
+      "name": "Squat Rack",
+      "muscleGroup": {
+      "primary": ["quads", "glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "compound"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 60,
+      "width": 6,
+      "height": 4
+    }, 
+  
+    {
+      "id": "smith_machine2",
+      "type": "machine",
+      "name": "Smith Machine",
+      "muscleGroup":{
+      "primary": ["quads", "glutes"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "legs"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 70,
+      "width": 6,
+      "height": 4
+    }, 
+    {
+      "id": "smith_machine",
+      "type": "machine",
+      "name": "Smith Machine",
+      "muscleGroup":{
+      "primary":  ["glutes","quads"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "glutes"
+     },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 75,
+      "width": 6,
+      "height": 4
+    },
+    {
+      "id": "plate_loaded_squat_machine",
+      "type": "machine",
+      "name": "Plate Loaded Squat Machine",
+      "muscleGroup": {
+      "primary": ["glutes","quads"],
+      "secondary": ["hamstrings", "core"],
+      "optional": ["back"],
+      "category": "glutes"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 80,
+      "width": 6,
+      "height": 4
+    }, 
+    {
+      "id": "4_milti_station2",
+      "type": "machine",
+      "name": "4 Multi Station",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+      "category": "chest"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 85,
+      "width": 6,
+      "height": 14
+    },
+    {
+      "id": "4_milti_station3",
+      "type": "machine",
+      "name": "4 Multi Station",
+      "muscleGroup": {
+      "primary": ["lats", "upper_back"],
+      "secondary": ["biceps", "rear_delts"],
+      "optional": [],
+      "category": "back"
+    },
+      "zone": "upper_body",
+      "x": 90,
+      "y": 101,
+      "width": 6,
+      "height": 13
+    },
+    {
+      "id": "4_multi_station4",
+      "type": "machine",
+      "name": "4 Multi Station",
+      "muscleGroup": {
+      "primary": ["chest"],
+      "secondary": ["triceps", "front_delts"],
+      "optional": [],
+       "category": "shoulders"
+    },
+      "zone": "upper_body",
+      "x": 75,
+      "y": 106,
+      "width": 6,
+      "height": 8
+    },
+    {
+      "id": "4_multi_station5",
+      "type": "machine",
+      "name": "4 Multi Station",
+      "muscleGroup": {
+      "primary": ["lats", "upper_back"],
+      "secondary": ["biceps", "rear_delts"],
+      "optional": [],
+       "category": "back"
+    },
+      "zone": "upper_body",
+      "x": 60,
+      "y": 106,
+      "width": 6,
+      "height": 8
+    }
+  ]
+}
