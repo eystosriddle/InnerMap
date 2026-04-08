@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>InnerMap — Find Your Machine</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #080810;
+    color: #eaeaf0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 20px 16px 12px;
+    border-bottom: 1px solid #1a1a28;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(140,80,255,0.7);
+  }
+
+  .header-location {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .header-location strong {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #1a1a28;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .status-bar::-webkit-scrollbar { display: none; }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pill-free {
+    background: rgba(60,220,120,0.12);
+    border: 1px solid rgba(60,220,120,0.3);
+    color: #3cdc78;
+  }
+
+  .pill-busy {
+    background: rgba(255,180,40,0.12);
+    border: 1px solid rgba(255,180,40,0.3);
+    color: #ffb428;
+  }
+
+  .pill-congested {
+    background: rgba(255,70,70,0.12);
+    border: 1px solid rgba(255,70,70,0.3);
+    color: #ff4646;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* BEST TIME BANNER */
+  .best-time {
+    margin: 12px 16px;
+    padding: 12px 16px;
+    background: rgba(140,80,255,0.08);
+    border: 1px solid rgba(140,80,255,0.2);
+    border-radius: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+  }
+
+  .best-time strong {
+    color: #c084fc;
+    font-size: 14px;
+  }
+
+  /* SECTION */
+  .section-title {
+    padding: 16px 16px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ZONE CARDS */
+  .zones-list {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 100px;
+  }
+
+  .zone-card {
+    background: #0f0f1a;
+    border: 1px solid #1a1a28;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .zone-card.status-free { border-color: rgba(60,220,120,0.2); }
+  .zone-card.status-busy { border-color: rgba(255,180,40,0.2); }
+  .zone-card.status-congested { border-color: rgba(255,70,70,0.3); }
+
+  .zone-card-header {
+    padding: 14px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .zone-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #eaeaf0;
+  }
+
+  .zone-card-meta {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 3px;
+  }
+
+  .zone-status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .badge-free {
+    background: rgba(60,220,120,0.12);
+    color: #3cdc78;
+  }
+
+  .badge-busy {
+    background: rgba(255,180,40,0.12);
+    color: #ffb428;
+  }
+
+  .badge-congested {
+    background: rgba(255,70,70,0.12);
+    color: #ff4646;
+  }
+
+  /* PROGRESS BAR */
+  .zone-bar-wrap {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 16px 12px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .zone-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .zone-bar.free { background: #3cdc78; }
+  .zone-bar.busy { background: #ffb428; }
+  .zone-bar.congested { background: #ff4646; }
+
+  /* MACHINES LIST (expandable) */
+  .machines-list {
+    border-top: 1px solid #1a1a28;
+    padding: 8px 0;
+    display: none;
+  }
+
+  .machines-list.open { display: block; }
+
+  .machine-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .machine-name {
+    color: rgba(255,255,255,0.7);
+    text-transform: capitalize;
+  }
+
+  .machine-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .machine-status.free {
+    background: rgba(60,220,120,0.1);
+    color: #3cdc78;
+  }
+
+  .machine-status.busy {
+    background: rgba(255,180,40,0.1);
+    color: #ffb428;
+  }
+
+  .expand-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    padding: 0 16px 10px;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(8,8,16,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #1a1a28;
+    display: flex;
+    padding: 8px 0 20px;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .nav-item.active { color: #c084fc; }
+
+  .nav-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* LIVE INDICATOR */
+  .live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    color: #3cdc78;
+  }
+
+  .live-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #3cdc78;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">InnerMap</div>
+  <div class="header-location">
+    <strong>PureGym Flatbush</strong>
+    833 Flatbush Ave · <span class="live-dot">Live</span>
+  </div>
+</div>
+
+<div class="status-bar" id="status-bar"></div>
+
+<div class="best-time" id="best-time"></div>
+
+<div class="section-title">Zones — tap to see machines</div>
+
+<div class="zones-list" id="zones-list"></div>
+
+<nav class="bottom-nav">
+  <div class="nav-item active">
+    <div class="nav-icon">⊞</div>
+    <div>Map</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">◷</div>
+    <div>Best time</div>
+  </div>
+  <div class="nav-item">
+    <div class="nav-icon">♡</div>
+    <div>Saved</div>
+  </div>
+</nav>
+
+<script type="module">
+import { calculateZoneLoad } from "./src/domain/recommendations/zoneLoad.js";
+
+const ZONE_NAMES = {
+  glute_hip_zone: "Glute & Hip Zone",
+  staircase_upper: "Staircase (Upper)",
+  female_locker: "Female Locker Room",
+  male_locker: "Male Locker Room",
+  trainers_office: "Trainers Office",
+  upper_body_1: "Upper Body Machines",
+  staircase_trainig: "Staircase Training",
+  hit_stretch: "HIT / Stretch Zone",
+  upper_body_2: "Upper Body Machines 2",
+  staircase_lower: "Staircase (Lower)",
+  leg_arm: "Leg & Arm Zone",
+  tennis_court1: "Tennis Court 1",
+  tennis_court2: "Tennis Court 2",
+  arm_zone: "Arm Zone",
+  weight_stack1: "Weight Stack",
+  mini_barbells: "Mini Barbells",
+  weight_stack_wipes: "Weight Stack & Wipes"
+};
+
+function zoneName(id) {
+  return ZONE_NAMES[id] || id.replace(/_/g, " ");
+}
+
+function getBestTime() {
+  const hour = new Date().getHours();
+  if (hour >= 6 && hour < 9) return "You're here at a great time — morning rush starting soon. Go now!";
+  if (hour >= 9 && hour < 12) return "Mid-morning — one of the quietest times. Perfect for a workout.";
+  if (hour >= 12 && hour < 14) return "Lunch peak hours. Expect busy zones. Best to come after 14:00.";
+  if (hour >= 14 && hour < 17) return "Afternoon lull — great time to train. Most zones are free.";
+  if (hour >= 17 && hour < 20) return "Evening peak. Busy right now. Try coming after 20:00 for more space.";
+  if (hour >= 20) return "Late evening — gym is quieting down. Good time to train.";
+  return "Early hours — gym is very quiet. Great time to train.";
+}
+
+async function init() {
+  const response = await fetch("./locations/puregym-flatbush/floor1.json");
+  const data = await response.json();
+
+  const machineState = {};
+  const hour = new Date().getHours();
+  const isPeak = (hour >= 7 && hour <= 9) || (hour >= 12 && hour <= 14) || (hour >= 17 && hour <= 20);
+  const busyChance = isPeak ? 0.55 : 0.25;
+
+  const machines = data.machines.map(m => {
+    const isBusy = Math.random() < busyChance;
+    return {
+      id: m.id,
+      zoneId: m.zone,
+      utilization: isBusy ? "busy" : "free",
+      confidence: 3,
+      lastUpdate: Date.now()
+    };
+  });
+
+  const zonesById = calculateZoneLoad({ machines, zones: data.zones });
+
+  // Status bar
+  const zones = Object.values(zonesById);
+  const free = zones.filter(z => z.status === "free").length;
+  const busy = zones.filter(z => z.status === "busy").length;
+  const congested = zones.filter(z => z.status === "congested").length;
+
+  document.getElementById("status-bar").innerHTML = `
+    <div class="status-pill pill-free">
+      <div class="pill-dot"></div>${free} Free
+    </div>
+    <div class="status-pill pill-busy">
+      <div class="pill-dot"></div>${busy} Busy
+    </div>
+    <div class="status-pill pill-congested">
+      <div class="pill-dot"></div>${congested} Congested
+    </div>
+    <div class="status-pill" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);">
+      Updates every 30s
+    </div>
+  `;
+
+  // Best time
+  document.getElementById("best-time").innerHTML = `
+    <strong>Right now</strong> — ${getBestTime()}
+  `;
+
+  // Zones
+  const zonesList = document.getElementById("zones-list");
+  zonesList.innerHTML = "";
+
+  Object.values(zonesById)
+    .filter(z => !["staircase_upper","staircase_lower","staircase_trainig","female_locker","male_locker","weight_stack1","mini_barbells","weight_stack_wipes"].includes(z.zoneId))
+    .sort((a, b) => a.load - b.load)
+    .forEach(zone => {
+      const pct = Math.min(Math.round(zone.load * 100), 100);
+      const ms = zone.machines || [];
+      const freeMachines = ms.filter(m => m.utilization === "free");
+      const busyMachines = ms.filter(m => m.utilization === "busy");
+
+      const card = document.createElement("div");
+      card.className = `zone-card status-${zone.status}`;
+
+      card.innerHTML = `
+        <div class="zone-card-header">
+          <div>
+            <div class="zone-card-name">${zoneName(zone.zoneId)}</div>
+            <div class="zone-card-meta">${freeMachines.length} free · ${busyMachines.length} busy · ${ms.length} total</div>
+          </div>
+          <div class="zone-status-badge badge-${zone.status}">${zone.status}</div>
+        </div>
+        <div class="zone-bar-wrap">
+          <div class="zone-bar ${zone.status}" style="width:${pct}%"></div>
+        </div>
+        <div class="expand-hint">Tap to see machines</div>
+        <div class="machines-list" id="ml-${zone.zoneId}">
+          ${ms.map(m => `
+            <div class="machine-item">
+              <span class="machine-name">${m.id.replace(/_/g, " ")}</span>
+              <span class="machine-status ${m.utilization}">${m.utilization}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      card.querySelector(".zone-card-header").addEventListener("click", () => {
+        const ml = document.getElementById(`ml-${zone.zoneId}`);
+        ml.classList.toggle("open");
+        card.querySelector(".expand-hint").style.display =
+          ml.classList.contains("open") ? "none" : "block";
+      });
+
+      zonesList.appendChild(card);
+    });
+}
+
+init();
+setInterval(init, 30000);
+</script>
+</body>
+</html>
