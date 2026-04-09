@@ -390,7 +390,7 @@ async function init() {
     const isBusy = Math.random() < busyChance;
     return {
       id: m.id,
-      zoneId: m.zone,
+      zone: m.zone,
       utilization: isBusy ? "busy" : "free",
       confidence: 3,
       lastUpdate: Date.now()
@@ -476,6 +476,13 @@ async function init() {
 
 init();
 setInterval(init, 30000);
+
+document.querySelectorAll('.nav-item').forEach((item, i) => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
 </script>
 </body>
 </html>
